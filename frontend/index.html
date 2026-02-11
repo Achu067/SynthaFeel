@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion Detection System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-heartbeat"></i> SynthaFeel</h1>
+            <p class="subtitle">Analyze emotions from text and voice input</p>
+        </header>
+
+        <div class="main-content">
+            <div class="input-section">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="text-tab">Text Analysis</button>
+                    <button class="tab-btn" data-tab="voice-tab">Voice Analysis</button>
+                    <button class="tab-btn" data-tab="both-tab">Combined Analysis</button>
+                </div>
+
+                <!-- Text Input Tab -->
+                <div id="text-tab" class="tab-content active">
+                    <div class="input-group">
+                        <label for="text-input">Enter your text:</label>
+                        <textarea id="text-input" placeholder="Type how you're feeling today..."></textarea>
+                        <button id="analyze-text" class="btn-primary">
+                            <i class="fas fa-brain"></i> Analyze Text
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Voice Input Tab -->
+                <div id="voice-tab" class="tab-content">
+                    <div class="input-group">
+                        <label>Record your voice:</label>
+                        <div class="voice-controls">
+                            <button id="start-record" class="btn-record">
+                                <i class="fas fa-microphone"></i> Start Recording
+                            </button>
+                            <button id="stop-record" class="btn-record stop" disabled>
+                                <i class="fas fa-stop"></i> Stop Recording
+                            </button>
+                            <button id="upload-audio" class="btn-record">
+                                <i class="fas fa-upload"></i> Upload Audio
+                            </button>
+                        </div>
+                        <div class="audio-visualizer" id="audio-visualizer">
+                            <canvas id="waveform"></canvas>
+                        </div>
+                        <div id="audio-info"></div>
+                        <button id="analyze-audio" class="btn-primary" disabled>
+                            <i class="fas fa-brain"></i> Analyze Audio
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Combined Input Tab -->
+                <div id="both-tab" class="tab-content">
+                    <div class="input-group">
+                        <label for="combined-text">Enter text:</label>
+                        <textarea id="combined-text" placeholder="Type how you're feeling..."></textarea>
+                        
+                        <label class="mt-20">Record or upload voice:</label>
+                        <div class="voice-controls">
+                            <button id="both-start-record" class="btn-record">
+                                <i class="fas fa-microphone"></i> Record
+                            </button>
+                            <button id="both-stop-record" class="btn-record stop" disabled>
+                                <i class="fas fa-stop"></i> Stop
+                            </button>
+                            <input type="file" id="both-upload-audio" accept="audio/*" style="display: none;">
+                            <button id="both-browse-audio" class="btn-record">
+                                <i class="fas fa-upload"></i> Browse
+                            </button>
+                        </div>
+                        <div id="both-audio-info"></div>
+                        <button id="analyze-both" class="btn-primary">
+                            <i class="fas fa-brain"></i> Analyze Combined
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-section">
+                <h2><i class="fas fa-chart-bar"></i> Emotion Analysis Results</h2>
+                
+                <div class="results-container">
+                    <div class="dominant-emotion">
+                        <h3>Dominant Emotion</h3>
+                        <div id="dominant-emotion-box" class="emotion-display">
+                            <div class="emotion-icon">😊</div>
+                            <div class="emotion-name">Waiting for analysis...</div>
+                            <div class="emotion-score">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="primary-emotions">
+                        <h3>Primary Emotion Categories</h3>
+                        <div class="chart-container">
+                            <canvas id="primary-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="detailed-emotions">
+                        <h3>Detailed Emotion Distribution</h3>
+                        <div class="chart-container">
+                            <canvas id="detailed-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="all-emotions">
+                        <h3>All Emotions Scores</h3>
+                        <div id="emotions-table" class="emotions-grid">
+                            <!-- Emotions will be populated here -->
+                        </div>
+                    </div>
+
+                    <div class="hierarchy-section">
+                        <h3>Emotion Hierarchy</h3>
+                        <div id="hierarchy-display" class="hierarchy-tree">
+                            <!-- Emotion hierarchy will be displayed here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Emotion Detection System v1.0 | Made with <i class="fas fa-heart"></i></p>
+        </footer>
+    </div>
+
+    <!-- Hidden file input for audio upload -->
+    <input type="file" id="audio-upload" accept="audio/*" style="display: none;">
+
+    <script src="js/main.js"></script>
+    <script src="js/voice_recorder.js"></script>
+    <script src="js/charts.js"></script>
+</body>
+</html>
